@@ -21,7 +21,7 @@ from widgets import Progress, Row, RowList, confirm
 
 VERSION = "1.0.1"
 AGES = (1, 3, 7, 30)
-ASSETS = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "assets"
+ASSETS = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1])) / "assets"
 SETTINGS = Path(os.environ.get("APPDATA", Path.home())) / "TempCleaner" / "settings.json"
 
 

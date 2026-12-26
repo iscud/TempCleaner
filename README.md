@@ -52,12 +52,11 @@ Get `TempCleaner.exe` from the [latest release](https://github.com/iscud/TempCle
 Needs Python 3.12 or newer, with no extra packages.
 
 ```
-python TempCleaner.pyw
+python src/TempCleaner.pyw
 ```
 
-- Tests: `python -m unittest`
 - Build the `.exe`: `python -m pip install pyinstaller`, then run `build.bat`
-- Add a language: copy one block in `i18n.py`, translate it, and add its name to `NAMES`
+- Add a language: copy one block in `src/i18n.py`, translate it, and add its name to `NAMES`
 
 ### License
 
@@ -96,7 +95,7 @@ Open source under the [MIT License](LICENSE).
 
 ### التشغيل من الكود المصدري
 
-يحتاج إلى Python 3.12 أو أحدث، من دون أي مكتبات إضافية: افتح `TempCleaner.pyw`.
+يحتاج إلى Python 3.12 أو أحدث، من دون أي مكتبات إضافية: افتح `src/TempCleaner.pyw`.
 
 ### الرخصة
 
