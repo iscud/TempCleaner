@@ -57,6 +57,10 @@ python TempCleaner.pyw
 - Build the `.exe`: `python -m pip install pyinstaller`, then run `build.bat`
 - Add a language: copy one block in `i18n.py`, translate it, and add its name to `NAMES`
 
+### License
+
+Open source under the [MIT License](LICENSE).
+
 <div dir="rtl">
 
 ## العربية
@@ -91,5 +95,9 @@ python TempCleaner.pyw
 ### التشغيل من الكود المصدري
 
 يحتاج إلى Python 3.12 أو أحدث، من دون أي مكتبات إضافية: افتح `TempCleaner.pyw`.
+
+### الرخصة
+
+مفتوح المصدر برخصة [MIT](LICENSE).
 
 </div>
