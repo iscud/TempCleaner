@@ -14,11 +14,12 @@ from tkinter import ttk
 
 import cleaner
 import i18n
+import safedelete
 from cleaner import DAY, Cancelled, ScanResult, State, format_size
 from theme import PALETTES, Theme, system_mode
 from widgets import Progress, Row, RowList, confirm
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 AGES = (1, 3, 7, 30)
 ASSETS = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "assets"
 SETTINGS = Path(os.environ.get("APPDATA", Path.home())) / "TempCleaner" / "settings.json"
@@ -70,6 +71,8 @@ class App(tk.Tk):
         self.days = days if days in AGES else AGES[0]
 
     def _save_settings(self) -> None:
+        if cleaner.is_admin():
+            return
         try:
             self.settings_file.parent.mkdir(parents=True, exist_ok=True)
             self.settings_file.write_text(json.dumps({
@@ -329,7 +332,8 @@ class App(tk.Tk):
 
     def _open_location(self, index: int) -> None:
         path = self.results[self.category].units[index].path
-        subprocess.Popen(f'explorer /select,"{path}"')
+        explorer = os.path.join(safedelete.windows_dir(), "explorer.exe")
+        subprocess.Popen(f'"{explorer}" /select,"{path}"')
 
 
     def _main(self) -> None:

@@ -13,6 +13,8 @@ from enum import Enum
 from pathlib import Path
 from threading import Event
 
+import safedelete
+
 DAY = 86400
 
 _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -122,7 +124,7 @@ def is_valid_temp_root(path: str) -> bool:
     name = os.path.basename(root)
     if "temp" not in name and "tmp" not in name:
         return False
-    important = [str(Path.home()), os.environ.get("SystemRoot", r"C:\Windows")]
+    important = [str(Path.home()), safedelete.windows_dir()]
     return not any(_contains(root, _norm(p)) for p in important)
 
 
@@ -147,8 +149,9 @@ def _open_error(path: str) -> int:
 
 def running_processes() -> set[str] | None:
     try:
+        tasklist = os.path.join(safedelete.windows_dir(), "System32", "tasklist.exe")
         out = subprocess.run(
-            ["tasklist", "/fo", "csv", "/nh"], capture_output=True, text=True,
+            [tasklist, "/fo", "csv", "/nh"], capture_output=True, text=True,
             errors="replace", timeout=30, check=True,
             creationflags=subprocess.CREATE_NO_WINDOW,
         ).stdout
@@ -182,9 +185,20 @@ def _chromium_caches(user_data: Path) -> list[str]:
     return found
 
 
+def is_allowed_root(path: str) -> bool:
+    if not os.path.isdir(path) or not safedelete.is_direct(path):
+        return False
+    if not is_admin():
+        return True
+    real = os.path.normcase(path)
+    windows_temp = os.path.join(safedelete.windows_dir(), "Temp")
+    return (real == os.path.normcase(windows_temp)
+            or _contains(os.path.normcase(safedelete.profile_dir()), real))
+
+
 def build_categories() -> list[Category]:
     local = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local"))
-    windows = Path(os.environ.get("SystemRoot", r"C:\Windows"))
+    windows = Path(safedelete.windows_dir())
 
     user_temp: list[str] = []
     seen = {_norm(str(windows / "Temp"))}
@@ -219,7 +233,8 @@ def build_categories() -> list[Category]:
         categories.append(Category(key, name, roots, whole=True, use_age=False,
                                    processes=(process,)))
     for category in categories:
-        category.roots = [r for r in category.roots if os.path.isdir(r)]
+        roots = [safedelete.full_name(r) for r in category.roots]
+        category.roots = [r for r in roots if is_allowed_root(r)]
     return [c for c in categories if c.roots]
 
 
@@ -320,11 +335,7 @@ def clean_unit(category: Category, path: str, min_age: float) -> CleanResult:
 
     for file, size in unit.files:
         try:
-            try:
-                os.remove(file)
-            except PermissionError:
-                os.chmod(file, stat.S_IWRITE)
-                os.remove(file)
+            safedelete.delete(file)
         except FileNotFoundError:
             continue
         except OSError:
@@ -334,7 +345,7 @@ def clean_unit(category: Category, path: str, min_age: float) -> CleanResult:
             result.freed += size
     for folder in reversed(unit.dirs):
         try:
-            os.rmdir(folder)
+            safedelete.delete(folder)
         except FileNotFoundError:
             continue
         except OSError:

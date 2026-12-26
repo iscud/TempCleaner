@@ -38,7 +38,7 @@ User and Windows temporary files, crash reports, the DirectX cache, and the cach
 - If one file in a folder is recent or open, the whole folder is kept.
 - A browser cache is skipped while that browser is running.
 - Links to other folders are never followed.
-- Every item is checked again right before it is deleted.
+- Every item is checked again right before it is deleted, and its real location is verified, so it cannot be swapped for a link.
 
 > [!WARNING]
 > Deleting is permanent. Files do not go to the Recycle Bin.
@@ -85,7 +85,7 @@ Open source under the [MIT License](LICENSE).
 - إذا كان في المجلد ملف واحد حديث أو مفتوح، يبقى المجلد كله.
 - يتخطى ذاكرة المتصفح المؤقتة ما دام المتصفح يعمل.
 - لا يتبع الروابط المؤدية إلى مجلدات أخرى.
-- يعيد فحص كل عنصر قبل حذفه مباشرة.
+- يعيد فحص كل عنصر قبل حذفه مباشرة، ويتحقق من مكانه الحقيقي حتى لا يُستبدل برابط.
 
 > **تحذير**<br>
 > الحذف نهائي، ولا تنتقل الملفات إلى سلة المحذوفات.
