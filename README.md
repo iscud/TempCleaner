@@ -12,6 +12,8 @@ A small, safe cleaner for temporary files on Windows 10 and 11
 
 [English](#english) · [العربية](#العربية)
 
+<img src="docs/demo.gif" alt="TempCleaner scanning and cleaning demo files" width="800">
+
 <img src="docs/dark-en.png" alt="TempCleaner in English, dark mode" width="49%"> <img src="docs/light-ar.png" alt="TempCleaner in Arabic, light mode" width="49%">
 
 </div>
